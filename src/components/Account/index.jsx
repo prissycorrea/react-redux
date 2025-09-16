@@ -1,5 +1,7 @@
+import { useSelector } from "react-redux";
 import { Balance } from "./Balance";
 import { BalanceWrapper, Card, DateWrapper, Heading } from "./styles"
+import { selectCurrentBalance } from "../../features/transactions/transactionSlice";
 
 
 const options = {
@@ -10,6 +12,8 @@ const options = {
 };
 
 export const Account = () => {
+    const balance = useSelector(selectCurrentBalance) // acessando o estado global do Redux
+
     return (<Card>
         <div>
             <Heading>
@@ -20,7 +24,7 @@ export const Account = () => {
             </DateWrapper>
         </div>
         <BalanceWrapper>
-            <Balance valor={2500}/>
+            <Balance valor={balance}/>
         </BalanceWrapper>
     </Card>)
 }
